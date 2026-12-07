@@ -1,0 +1,49 @@
+﻿== TAREAS ==
+ID   TIPO    ESTADO   INTENTOS  CREADA               PARAMETROS
+1    SEARCH  DONE     1         2026-12-07 00:27:42  release:"Thriller" AND artist:"Michael Jackson"
+2    SEARCH  DONE     3         2026-12-07 00:29:01  release:"Thriller" AND artist:"Michael Jackson"
+3    LOOKUP  DONE     2         2026-12-07 00:29:26  031c1f26-ab8b-488c-b793-e34a9340d245
+4    LOOKUP  DONE     1         2026-12-07 00:30:29  9774b815-8ffa-4fd2-8eb5-c25539322a77
+5    LOOKUP  DONE     1         2026-12-07 00:30:43  031c1f26-ab8b-488c-b793-e34a9340d245
+== EVENTOS ==
+ID   TAREA  WORKER     EVENTO            FECHA                MENSAJE
+1    1      worker-1   ASSIGNED          2026-12-07 00:28:37  Tarea tomada por worker-1
+2    1      worker-1   CAPTURED          2026-12-07 00:28:38  Respuesta guardada en assets (id 1, 12890 caracteres)
+3    1      worker-1   SCHEMA_VERSIONED  2026-12-07 00:28:38  Primera version del schema creada: 59 campos (hash 5e3c8f810a9f)
+4    1      worker-1   FINISHED          2026-12-07 00:28:38  Tarea finalizada
+5    2      worker-1   ASSIGNED          2026-12-07 00:29:15  Tarea tomada por worker-1
+6    2      worker-1   ERROR             2026-12-07 00:29:16  Intento 1/3 fallo: MusicBrainz respondio HTTP 503
+7    2      worker-1   ERROR             2026-12-07 00:29:18  Intento 2/3 fallo: MusicBrainz respondio HTTP 503
+8    2      worker-1   CAPTURED          2026-12-07 00:29:22  Respuesta guardada en assets (id 2, 12890 caracteres)
+9    2      worker-1   SCHEMA_UNCHANGED  2026-12-07 00:29:22  Schema sin cambios (version 1)
+10   2      worker-1   FINISHED          2026-12-07 00:29:22  Tarea finalizada
+11   3      worker-1   ASSIGNED          2026-12-07 00:30:21  Tarea tomada por worker-1
+12   3      worker-1   ERROR             2026-12-07 00:30:22  Intento 1/3 fallo: MusicBrainz respondio HTTP 503
+13   3      worker-1   CAPTURED          2026-12-07 00:30:24  Respuesta guardada en assets (id 3, 10460 caracteres)
+14   3      worker-1   SCHEMA_VERSIONED  2026-12-07 00:30:24  Primera version del schema creada: 104 campos (hash 6e9313e64f39)
+15   3      worker-1   FINISHED          2026-12-07 00:30:24  Tarea finalizada
+16   4      worker-1   ASSIGNED          2026-12-07 00:30:36  Tarea tomada por worker-1
+17   4      worker-1   CAPTURED          2026-12-07 00:30:38  Respuesta guardada en assets (id 4, 10468 caracteres)
+18   4      worker-1   SCHEMA_VERSIONED  2026-12-07 00:30:38  Version 2 del schema creada: 0 campos nuevos, 4 tipos nuevos (hash cf0457166f13)
+19   4      worker-1   FINISHED          2026-12-07 00:30:38  Tarea finalizada
+20   5      worker-1   ASSIGNED          2026-12-07 00:30:49  Tarea tomada por worker-1
+21   5      worker-1   CAPTURED          2026-12-07 00:30:50  Respuesta guardada en assets (id 5, 10460 caracteres)
+22   5      worker-1   SCHEMA_UNCHANGED  2026-12-07 00:30:50  Schema sin cambios (version 2)
+23   5      worker-1   FINISHED          2026-12-07 00:30:50  Tarea finalizada
+== VERSIONES DE SCHEMA ==
+ID   ENDPOINT        VERSION  CAMPOS  HASH           CREADA               ASSET ORIGEN
+1    /release        1        59      5e3c8f810a9f   2026-12-07 00:28:38  1
+2    /release/{id}   1        104     6e9313e64f39   2026-12-07 00:30:24  3
+3    /release/{id}   2        104     cf0457166f13   2026-12-07 00:30:38  4
+
+Para ver el detalle de una version: python main.py --show-schema <ID>
+== CAMBIO ENTRE VERSIONES ==
+Endpoint /release/{id} | version 2 | 104 campos | 2026-12-07 00:30:38
+Hash: cf0457166f13cec75b8896ea7da364c89a3780a282dca17aac4346c044bf8053
+Detectada en el asset 4
+
+Cambios respecto de la version 1:
+  ~ tipo nuevo:  asin (ahora: null, string)
+  ~ tipo nuevo:  label-info[].label.label-code (ahora: null, number)
+  ~ tipo nuevo:  packaging (ahora: null, string)
+  ~ tipo nuevo:  packaging-id (ahora: null, string)
